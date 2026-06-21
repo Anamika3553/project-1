@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <!-- {% comment %} navbar here {% endcomment %} -->
+    {% include 'app/nav.html' %}
+    <!-- {% comment %} navbarend {% endcomment %} -->
+
+    <div class="container">
+        <h1 class="alert alert-primary text-center mt-2">Contact Us</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <h4 class="display-6">"In a restaurant you can give a community a place to eat, rest, and socialize."</h4>
+                <h5>Email:Anu@gmail.com</h5>
+                <h5>Mob: +91 1234567890</h5>
+                <h5>Address: 123 Main Street, Faridabad, Haryana</h5>
+                <h5>Working Hours: Mon-Sat 10:00 AM - 10:00 PM</h5>
+            </div>
+            <div class="col-md-6">
+            <!-- map of restaurant -->
+             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224612.23902547607!2d77.15426260059797!3d28.40216647118414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc15f5a424b1%3A0xe4f50576c850e0f2!2sFaridabad%2C%20Haryana!5e0!3m2!1sen!2sin!4v1781681357102!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+    </div>
+    <h2>Have some questions?</h2>
+    <div class="text-center">
+        {% if x %}
+        <h2  class="alert alert-success text-center"></h2>{{ x }}</h2>
+        {% endif %}
+    <form method="post" action="">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" class="form-control mb-2" required><br> 
+        <input type="email" name="email" placeholder="Your Email" class="form-control mb-2" required><br>
+        <textarea name="message" placeholder="Your Message" class="form-control mb-2" rows="4" required></textarea><br>
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+    </form>
+    </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<!-- {% comment %} footer section beging here {% endcomment %} -->
+{% include 'app/Footer.html' %}
+ <!-- {% comment %} footer section end here {% endcomment %} -->
+
+</body>
+</html>
